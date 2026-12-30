@@ -22,6 +22,11 @@ Made in a cloud container while finishing the Achilles page, from Achilles `main
 | (retired 2026-10-22) | `contact-solver.mp4` | Eric's `EricG/collision-resolution` branch at `223af7c`, unmodified Release build, run exactly as `scripts/run-robot-demo.sh` runs it (Euler, 4 ms). Screen-captured at 60 fps under Xvfb with `x11grab -draw_mouse 0`; the camera was zoomed and orbited with the viewer's own mouse controls via `xdotool` while the process was paused (`scripts/rec_robot.sh 6 -50 -150 7`). Played at half speed, first 8 s |
 | Collisions | `collision-vs-exact.svg` | `scripts/collide_vs_mujoco.py` + `scripts/collide_truth.py` + `scripts/make_coll_chart.py` (below) |
 
+## GPU dynamics entry (2026-12-30)
+
+- `gpu-dynamics-speed.svg`: `scripts/make_gpu_dynamics_chart.py`, from Eric's numbers for cuAchilles PR #2 (in the script). Dynamics pass only.
+- `tree-gather.mp4` (+ poster): `scripts/make_tree_gather_frames.mjs` draws the frames (Node container, the site's own resvg and Inter), then H.264 at 30 fps. An illustration, not a recording.
+
 ## Dominoes (`data/dominoes/`, `scenes/amp10.arow`, `scenes/dom14.arow`)
 
 Free-floating plain boxes on a ground slab, in the format of Eric's `robot_on_plane.arow` (Y-up, gravity −y, `scenes/sim_config_y_up.yaml`), made by `scenes/make_scenes.py`. Run on Eric's `EricG/collision-resolution` branch at `223af7c`, **unmodified**, through `scripts/rec_driver.cpp`: a standalone program linked against that branch's Release `libachilles_lib.a` that steps a fixed sim time per frame, renders through the library's own viewer (frames read back from the X server) and logs every body's pose. Semi-implicit Euler, 2 ms (the only integrator with collisions there). MuJoCo 3.15 runs the same scene from the same file (`scripts/arow_boxes_to_mjcf.py`, mapped to Z-up; same boxes, masses, start state, Euler at 2 ms, pyramidal cones, default solref/solimp, the same margins).
